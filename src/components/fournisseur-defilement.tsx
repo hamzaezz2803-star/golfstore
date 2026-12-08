@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { EVENEMENT_FIN_INTRO } from "@/components/ecran-chargement";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +33,17 @@ function demarrerDefilementDoux() {
   const avancer = (temps: number) => lenis.raf(temps * 1000);
   gsap.ticker.add(avancer);
   gsap.ticker.lagSmoothing(0);
+
+  // Pas de défilement pendant l'écran de chargement ; on recalcule les déclencheurs ensuite.
+  const finIntro = () => {
+    lenis.start();
+    ScrollTrigger.refresh();
+  };
+  if (document.documentElement.dataset.intro === "oui") lenis.stop();
+  window.addEventListener(EVENEMENT_FIN_INTRO, finIntro);
+
   return () => {
+    window.removeEventListener(EVENEMENT_FIN_INTRO, finIntro);
     gsap.ticker.remove(avancer);
     lenis.destroy();
   };

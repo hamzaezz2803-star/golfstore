@@ -1,7 +1,7 @@
 /** Tous les textes affichés du site, en français. */
 export const TEXTES = {
   meta: {
-    titre: "Golf Store · Matériel de golf, conseils et essais",
+    titre: "Golf Store · Matériel de golf et conseils",
     description:
       "Clubs, balles, sacs, chaussures, vêtements et accessoires de golf. Passez au magasin ou écrivez-nous sur WhatsApp pour être conseillé.",
   },
@@ -14,11 +14,11 @@ export const TEXTES = {
   },
   navigation: {
     liens: [
-      { libelle: "Le magasin", ancre: "#a-propos" },
-      { libelle: "Catégories", ancre: "#categories" },
-      { libelle: "Sélection", ancre: "#selection" },
-      { libelle: "Galerie", ancre: "#galerie" },
-      { libelle: "Contact", ancre: "#contact" },
+      { libelle: "Le magasin", href: "/#a-propos" },
+      { libelle: "Catégories", href: "/#categories" },
+      { libelle: "Produits", href: "/produits" },
+      { libelle: "Galerie", href: "/#galerie" },
+      { libelle: "Contact", href: "/#contact" },
     ],
     boutonPrincipal: "Nous rendre visite",
     ouvrirMenu: "Ouvrir le menu",
@@ -63,6 +63,19 @@ export const TEXTES = {
     messageWhatsApp: "Bonjour, je souhaite des informations sur ce produit : ",
     annonce: "Produit affiché : ",
     carrousel: "Sélection de produits",
+  },
+  produits: {
+    titre: "Nos produits",
+    description: "Clubs, balles, sacs, chaussures et accessoires de golf disponibles en magasin.",
+    intro:
+      "Tous les produits se demandent et s'achètent en magasin. Écrivez-nous pour une disponibilité, une taille ou un conseil.",
+    voirTous: "Voir tous les produits",
+    filtrer: "Filtrer par catégorie",
+    tous: "Tous",
+    resultat: "produit",
+    resultats: "produits",
+    aucun: "Aucun produit dans cette catégorie pour le moment.",
+    afficherTout: "Afficher tous les produits",
   },
   marques: {
     titre: "Nos marques",
@@ -120,6 +133,12 @@ export const TEXTES = {
       { libelle: "Cookies", href: "/cookies" },
     ],
     droits: "Tous droits réservés.",
+  },
+  chargement: {
+    statut: "Chargement du site",
+    surtitre: "Magasin de golf",
+    distance: "Au drapeau",
+    depart: "Départ",
   },
   introuvable: {
     titre: "Hors limites",

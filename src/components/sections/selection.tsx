@@ -1,5 +1,6 @@
 import { ArcSelection } from "@/components/sections/arc-selection";
 import { EnTeteSection } from "@/components/ui/en-tete-section";
+import { LienBouton } from "@/components/ui/lien-bouton";
 import { VideoFond } from "@/components/ui/video-fond";
 import { TEXTES } from "@/contenu/fr";
 import type { Produit } from "@/types";
@@ -38,6 +39,11 @@ export function Selection({ produits, whatsapp, numero, total }: SelectionProps)
         />
         <div className="mt-6 md:-mt-10">
           <ArcSelection produits={produits} whatsapp={whatsapp} />
+        </div>
+        <div className="mt-14 flex justify-center border-t border-craie/15 pt-10">
+          <LienBouton href="/produits" variante="contour-sombre" avecFleche>
+            {TEXTES.produits.voirTous}
+          </LienBouton>
         </div>
       </div>
     </section>

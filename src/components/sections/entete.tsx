@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Flag } from "lucide-react";
 import { MenuMobile } from "@/components/sections/menu-mobile";
@@ -24,6 +25,9 @@ function mesurerParcours() {
 export function Entete() {
   const balleRef = useRef<HTMLSpanElement>(null);
   const [aDefile, setADefile] = useState(false);
+  // Seul l'accueil commence sur la vidéo : ailleurs, l'en-tête a toujours son fond.
+  const chemin = usePathname();
+  const estSurFond = aDefile || chemin !== "/";
   const [trou, setTrou] = useState({ courant: 1, total: 0 });
 
   useEffect(() => {
@@ -54,7 +58,7 @@ export function Entete() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
-        aDefile ? "bg-craie/95 text-encre backdrop-blur-sm" : "text-craie",
+        estSurFond ? "bg-craie/95 text-encre backdrop-blur-sm" : "text-craie",
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
@@ -64,16 +68,16 @@ export function Entete() {
         <nav aria-label={TEXTES.navigation.principale} className="hidden lg:block">
           <ul className="flex gap-8 text-[15px]">
             {TEXTES.navigation.liens.map((lien) => (
-              <li key={lien.ancre}>
-                <a href={lien.ancre} className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100">
+              <li key={lien.href}>
+                <Link href={lien.href} className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100">
                   {lien.libelle}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <LienBouton href="#contact" variante={aDefile ? "principal" : "principal-sombre"} className="hidden sm:inline-flex">
+          <LienBouton href="/#contact" variante={estSurFond ? "contour" : "contour-sombre"} className="hidden sm:inline-flex">
             {TEXTES.navigation.boutonPrincipal}
           </LienBouton>
           <MenuMobile />
@@ -96,7 +100,7 @@ export function Entete() {
           />
         </span>
         <Flag aria-hidden="true" className="size-3.5 text-drapeau" />
-        <span className="chiffres hidden w-20 text-right text-[14px] md:inline">
+        <span className={cn("chiffres hidden w-20 text-right text-[14px]", trou.total > 0 && "md:inline")}>
           {TEXTES.commun.trou} {formater(trou.courant)}/{formater(trou.total)}
         </span>
       </div>

@@ -134,3 +134,83 @@
     opacity: 0;
   }
 }
+
+/* Les ancres s'arrêtent sous l'en-tête fixe. */
+[data-trou] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Écran de chargement : visible seulement si le script de layout.tsx l'a décidé (data-intro="oui"). */
+.intro {
+  display: none;
+}
+
+html[data-intro="oui"] {
+  overflow: hidden;
+}
+
+html[data-intro="oui"] .intro {
+  display: flex;
+}
+
+.courbe-dessin {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dessin 1600ms var(--ease-golf) forwards;
+}
+
+.intro-masque {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  vertical-align: bottom;
+}
+
+.intro-mot {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: montee 900ms var(--ease-golf) 200ms forwards;
+}
+
+.intro-apparition {
+  opacity: 0;
+  animation: apparition-douce 600ms var(--ease-golf) 500ms forwards;
+}
+
+/* Le texte du hero entre quand le rideau se lève. */
+[data-hero-texte] > * {
+  transition:
+    opacity 700ms var(--ease-golf),
+    transform 700ms var(--ease-golf);
+}
+
+[data-hero-texte] > :nth-child(2) {
+  transition-delay: 90ms;
+}
+
+[data-hero-texte] > :nth-child(3) {
+  transition-delay: 180ms;
+}
+
+html[data-intro="oui"]:not([data-intro-sortie]) [data-hero-texte] > * {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@keyframes dessin {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes montee {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes apparition-douce {
+  to {
+    opacity: 1;
+  }
+}

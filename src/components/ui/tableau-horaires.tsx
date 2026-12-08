@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { TEXTES } from "@/contenu/fr";
-import { FUSEAU_HORAIRE_MAGASIN } from "@/lib/constantes";
-import { obtenirMomentLocal } from "@/lib/metier/horaires";
+import { useMomentMagasin } from "@/hooks/use-moment-magasin";
 import { cn } from "@/lib/utils";
 import type { JourSemaine, PlageHoraire } from "@/types";
 
@@ -12,11 +10,7 @@ const ORDRE_JOURS: JourSemaine[] = [1, 2, 3, 4, 5, 6, 0];
 
 /** Horaires en carte de score, jour courant surligné (calculé dans le navigateur). */
 export function TableauHoraires({ horaires }: { horaires: PlageHoraire[] }) {
-  const [aujourdHui, setAujourdHui] = useState<JourSemaine | null>(null);
-
-  useEffect(() => {
-    setAujourdHui(obtenirMomentLocal(new Date(), FUSEAU_HORAIRE_MAGASIN).jour);
-  }, []);
+  const aujourdHui = useMomentMagasin()?.jour ?? null;
 
   return (
     <table className="w-full border-collapse text-[16px]">

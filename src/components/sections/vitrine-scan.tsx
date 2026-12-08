@@ -10,6 +10,10 @@ const COURBE_SCAN = "cubic-bezier(.65,0,.35,1)";
 
 /** Lance les trois animations du scan ; renvoie la promesse de fin de la révélation. */
 function lancerScan(suivant: HTMLElement, grille: HTMLElement, ligne: HTMLElement) {
+  // Animations réduites : le produit change sans scan.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return { fin: Promise.resolve(), annuler: () => undefined };
+  }
   const revelation = suivant.animate(
     [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }],
     { duration: ARC_DUREE_SCAN_MS, easing: COURBE_SCAN, fill: "forwards" },
@@ -37,18 +41,16 @@ function lancerScan(suivant: HTMLElement, grille: HTMLElement, ligne: HTMLElemen
 export function VitrineScan({ produit }: { produit: Produit }) {
   const [actuel, setActuel] = useState<Produit | null>(null);
   const [suivant, setSuivant] = useState<Produit | null>(null);
+  const [produitDemande, setProduitDemande] = useState<Produit | null>(null);
   const suivantRef = useRef<HTMLDivElement>(null);
   const grilleRef = useRef<HTMLDivElement>(null);
   const ligneRef = useRef<HTMLDivElement>(null);
 
   // Nouveau produit choisi : il devient la couche « suivante », révélée par le scan.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setActuel(produit);
-      return;
-    }
+  if (produit !== produitDemande) {
+    setProduitDemande(produit);
     setSuivant(produit);
-  }, [produit]);
+  }
 
   useEffect(() => {
     if (!suivant || !suivantRef.current || !grilleRef.current || !ligneRef.current) return;

@@ -37,6 +37,7 @@ export function Ouverture({ numeroAPropos, total, horaires }: OuvertureProps) {
         chronologie
           .fromTo("[data-media]", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: CADRE_FINAL, ease: "none", duration: 0.6 }, 0)
           .to("[data-hero-texte]", { autoAlpha: 0, y: -48, ease: "power1.in", duration: 0.25 }, 0)
+          .to("[data-voile]", { opacity: 0.15, ease: "none", duration: 0.5 }, 0)
           .fromTo("[data-a-propos]", { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.42);
       });
     },
@@ -59,17 +60,19 @@ export function Ouverture({ numeroAPropos, total, horaires }: OuvertureProps) {
                 { src: "/videos/swing-1920.mp4" },
               ]}
               affiche="/videos/swing-affiche.webp"
+              className="object-[30%_50%] md:object-center"
               classeBouton="right-5 bottom-5 md:right-10 md:bottom-10"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-pin/45" />
+            <div data-voile aria-hidden="true" className="absolute inset-0 bg-pin/45" />
           </div>
 
           <div data-hero-texte className="sur-sombre absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-24 text-craie md:px-10 md:pb-28">
             <p className="libelle text-sable">{TEXTES.hero.surtitre}</p>
-            <h1 id="hero-titre" className="mt-5 max-w-[16ch] font-titre text-[clamp(2.6rem,7.4vw,7rem)] leading-[0.95] tracking-[-0.025em]">
+            <h1 id="hero-titre" className="mt-5 font-titre text-[clamp(2.6rem,7.4vw,7rem)] leading-[0.95] tracking-[-0.025em]">
               {TEXTES.hero.titre.map((ligne, index) => (
-                <span key={ligne} className="block">
-                  {index === TEXTES.hero.titre.length - 1 ? <em className="italic">{ligne}</em> : ligne}
+                // Sur mobile, les lignes s'enchaînent pour éviter un mot isolé ; découpe fixe sur grand écran.
+                <span key={ligne} className="md:block">
+                  {index === TEXTES.hero.titre.length - 1 ? <em className="italic">{ligne}</em> : `${ligne} `}
                 </span>
               ))}
             </h1>

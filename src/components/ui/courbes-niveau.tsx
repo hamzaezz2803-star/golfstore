@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 
 const NOMBRE_COURBES = 11;
 const POINTS_PAR_COURBE = 72;
+const DECALAGE_DESSIN_MS = 90;
 
 /** Une courbe fermée légèrement ondulée, comme une ligne de niveau de green. */
 function tracerCourbe(rang: number, graine: number): string {
@@ -20,8 +21,15 @@ function tracerCourbe(rang: number, graine: number): string {
   return points.join(" ") + " Z";
 }
 
-/** Motif décoratif de lignes de niveau (SVG statique, calculé au rendu serveur). */
-export function CourbesNiveau({ className, graine = 1 }: { className?: string; graine?: number }) {
+interface CourbesNiveauProps {
+  className?: string;
+  graine?: number;
+  /** Les courbes se dessinent l'une après l'autre, du centre vers l'extérieur. */
+  anime?: boolean;
+}
+
+/** Motif décoratif de lignes de niveau (SVG statique, calculé au rendu). */
+export function CourbesNiveau({ className, graine = 1, anime = false }: CourbesNiveauProps) {
   return (
     <svg
       aria-hidden="true"
@@ -36,6 +44,9 @@ export function CourbesNiveau({ className, graine = 1 }: { className?: string; g
           fill="none"
           stroke="currentColor"
           strokeWidth={rang % 4 === 0 ? 1.2 : 0.7}
+          pathLength={anime ? 1 : undefined}
+          className={anime ? "courbe-dessin" : undefined}
+          style={anime ? { animationDelay: `${rang * DECALAGE_DESSIN_MS}ms` } : undefined}
         />
       ))}
     </svg>

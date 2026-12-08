@@ -22,7 +22,7 @@ export function APropos({ numero, total }: { numero: number; total: number }) {
           alt="Golfeuse sur l'aire de départ, arbres en arrière-plan"
           fill
           sizes="(max-width: 767px) 100vw, 50vw"
-          className="object-cover object-[60%_50%]"
+          className="object-cover object-[31%_50%]"
         />
       </div>
 

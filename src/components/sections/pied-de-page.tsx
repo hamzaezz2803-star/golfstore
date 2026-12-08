@@ -24,8 +24,8 @@ export function PiedDePage() {
           <nav aria-label={piedDePage.planDuSite} className="md:col-span-3">
             <ul className="flex flex-col gap-1 text-[16px]">
               {navigation.liens.map((lien) => (
-                <li key={lien.ancre}>
-                  <a href={`/${lien.ancre}`} className="inline-block py-1.5 hover:underline">{lien.libelle}</a>
+                <li key={lien.href}>
+                  <Link href={lien.href} className="inline-block py-1.5 hover:underline">{lien.libelle}</Link>
                 </li>
               ))}
             </ul>

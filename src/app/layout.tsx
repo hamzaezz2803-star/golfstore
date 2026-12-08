@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Newsreader } from "next/font/google";
+import { EcranChargement } from "@/components/ecran-chargement";
 import { FournisseurDefilement } from "@/components/fournisseur-defilement";
 import { Entete } from "@/components/sections/entete";
 import { PiedDePage } from "@/components/sections/pied-de-page";
+import { ScriptEnLigne } from "@/components/ui/script-en-ligne";
 import { TEXTES } from "@/contenu/fr";
+import { INTRO_CLE_SESSION, INTRO_SECOURS_MS } from "@/lib/constantes";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -20,6 +23,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  // Adresse publique du site (domaine réel en production), définie dans .env.
+  metadataBase: new URL(process.env.URL_SITE ?? "http://localhost:3000"),
   title: { default: TEXTES.meta.titre, template: "%s · Golf Store" },
   description: TEXTES.meta.description,
   openGraph: {
@@ -35,10 +40,18 @@ export const viewport: Viewport = {
   themeColor: "#0f2a1d",
 };
 
+/**
+ * Décide avant le premier affichage si l'écran de chargement apparaît :
+ * une fois par session, jamais si le visiteur réduit les animations.
+ */
+const SCRIPT_INTRO = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem("${INTRO_CLE_SESSION}")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="non";return}d.dataset.intro="oui";setTimeout(function(){if(d.dataset.intro==="oui")d.dataset.intro="fini"},${INTRO_SECOURS_MS})}catch(e){d.dataset.intro="non"}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${newsreader.variable} ${archivo.variable}`}>
+    <html lang="fr" suppressHydrationWarning className={`${newsreader.variable} ${archivo.variable}`}>
       <body className="min-h-dvh bg-craie text-encre">
+        <ScriptEnLigne code={SCRIPT_INTRO} />
+        <EcranChargement />
         <a
           href="#contenu"
           className="sr-only z-[200] rounded-md bg-encre px-4 py-3 text-craie focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
