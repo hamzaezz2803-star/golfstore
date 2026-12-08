@@ -1,26 +1,136 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Mise en scène « cinéma » : écran large et animations autorisées. */
+@custom-variant cinema (@media (min-width: 768px) and (prefers-reduced-motion: no-preference));
+
+/* Palette « carnet de parcours » : définie une seule fois ici. */
+@theme {
+  --color-craie: #f4f1e8;
+  --color-encre: #141611;
+  --color-ardoise: #595e55;
+  --color-pin: #0f2a1d;
+  --color-pin-clair: #1a3a2a;
+  --color-fairway: #3e6b34;
+  --color-fairway-fonce: #2f5427;
+  --color-sable: #dccba6;
+  --color-mousse: #9db58a;
+  --color-drapeau: #b83220;
+  --color-attention: #9a6a0e;
+  --color-trait: #d9d3c3;
+
+  --font-titre: var(--font-newsreader), Georgia, serif;
+  --font-texte: var(--font-archivo), system-ui, sans-serif;
+
+  --ease-golf: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background: var(--color-craie);
+    color: var(--color-encre);
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-texte);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-drapeau);
+    outline-offset: 3px;
+  }
+
+  .sur-sombre :focus-visible {
+    outline-color: var(--color-mousse);
+  }
+
+  ::selection {
+    background: var(--color-sable);
+    color: var(--color-encre);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Chiffres de carte de score : Archivo condensé, chasse fixe. */
+  .chiffres {
+    font-family: var(--font-texte);
+    font-stretch: 62%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .libelle {
+    font-family: var(--font-texte);
+    font-stretch: 85%;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .titre-section {
+    font-family: var(--font-titre);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    font-size: clamp(2.75rem, 7vw, 6rem);
+  }
+}
+
+/* Révélation des titres, une seule fois, déclenchée par FournisseurDefilement. */
+.revele {
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition:
+    opacity 560ms var(--ease-golf),
+    transform 560ms var(--ease-golf);
+}
+
+.revele[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ligne de scan de la vitrine (sélection). */
+.ligne-scan {
+  background: linear-gradient(90deg, transparent, #fff 18%, #fff 82%, transparent);
+  box-shadow:
+    0 0 18px 4px rgb(255 255 255 / 0.7),
+    0 0 50px 8px rgb(157 181 138 / 0.45);
+}
+
+.grille-scan {
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgb(255 255 255 / 0.2) 5px 6px);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revele {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
 }
