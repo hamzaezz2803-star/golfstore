@@ -35,7 +35,7 @@ export function ArcSelection({ produits, whatsapp }: { produits: Produit[]; what
         onKeyDown={surClavier}
         {...gestionnaires}
         onPointerCancel={gestionnaires.onPointerUp}
-        className="relative h-[min(78svh,720px)] min-h-[440px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="relative isolate h-[min(78svh,720px)] min-h-[440px] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         {Array.from({ length: total }, (_, index) => {
           const p = produits[index % produits.length];

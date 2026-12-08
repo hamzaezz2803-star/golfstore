@@ -73,7 +73,7 @@ export function Entete() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <LienBouton href="#contact" variante={aDefile ? "principal" : "principal-sombre"} className="hidden sm:inline-flex">
+          <LienBouton href="#contact" variante={aDefile ? "contour" : "contour-sombre"} className="hidden sm:inline-flex">
             {TEXTES.navigation.boutonPrincipal}
           </LienBouton>
           <MenuMobile />

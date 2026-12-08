@@ -1,7 +1,7 @@
 /** Tous les textes affichés du site, en français. */
 export const TEXTES = {
   meta: {
-    titre: "Golf Store · Matériel de golf, conseils et essais",
+    titre: "Golf Store · Matériel de golf et conseils",
     description:
       "Clubs, balles, sacs, chaussures, vêtements et accessoires de golf. Passez au magasin ou écrivez-nous sur WhatsApp pour être conseillé.",
   },
