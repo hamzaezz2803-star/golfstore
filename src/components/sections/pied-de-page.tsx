@@ -49,8 +49,9 @@ export function PiedDePage() {
             </ul>
           </div>
         </div>
-        <p aria-hidden="true" className="mt-20 font-titre text-[clamp(4rem,17vw,16rem)] leading-[0.8] tracking-[-0.04em] text-craie/90 select-none">
-          Golf <em className="italic text-mousse">Store</em>
+        <p aria-hidden="true" className="mt-20 font-titre text-[clamp(3.4rem,13vw,13rem)] leading-[0.85] tracking-[-0.04em] text-craie/90 select-none">
+          Pro Golf <br />
+          <em className="italic text-mousse">Bouskoura</em>
         </p>
         <p className="mt-8 text-[14px] text-craie/60">
           © {magasin.nom}. {piedDePage.droits}

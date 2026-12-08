@@ -25,7 +25,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   // Adresse publique du site (domaine réel en production), définie dans .env.
   metadataBase: new URL(process.env.URL_SITE ?? "http://localhost:3000"),
-  title: { default: TEXTES.meta.titre, template: "%s · Golf Store" },
+  title: { default: TEXTES.meta.titre, template: "%s · Pro Golf Bouskoura" },
   description: TEXTES.meta.description,
   openGraph: {
     title: TEXTES.meta.titre,
