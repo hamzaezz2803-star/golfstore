@@ -15,8 +15,14 @@ export interface Magasin {
   /** Format international sans espace, par exemple « +212612345678 ». */
   telephone: string | null;
   whatsapp: string | null;
+  /** Adresse complète du compte, par exemple « https://www.instagram.com/… ». */
+  instagram: string | null;
+  /** Code de localisation Google (Plus Code). */
+  codeLocalisation: string | null;
   email: string | null;
   lienItineraire: string | null;
+  /** Adresse d'intégration de la carte Google Maps (iframe). */
+  lienCarte: string | null;
   horaires: PlageHoraire[];
   raisonSociale: string | null;
   ice: string | null;
@@ -55,7 +61,10 @@ export interface Produit {
 
 export interface Marque {
   nom: string;
-  logo: Photo;
+  /** Logo officiel fourni par la marque ; sans logo, le nom est écrit en toutes lettres. */
+  logo: Photo | null;
+  /** Marque de présentation : à remplacer par une marque réellement distribuée. */
+  estExemple: boolean;
 }
 
 export interface Service {
@@ -75,4 +84,25 @@ export interface StatutOuverture {
   prochainChangement: string | null;
   /** Jour du prochain changement s'il n'a pas lieu aujourd'hui. */
   jourProchainChangement: JourSemaine | null;
+}
+
+export interface Avis {
+  /** Prénom et initiale seulement, pour limiter les données personnelles affichées. */
+  auteur: string;
+  texte: string;
+  /** Mention affichée sous l'avis, par exemple « Traduit de l'anglais ». */
+  mention: string | null;
+  /** Âge de l'avis tel qu'affiché par Google à la date du relevé, par exemple « il y a 2 ans ». */
+  anciennete: string;
+  /** Texte retraduit depuis une traduction : à remplacer par l'original avant la mise en ligne. */
+  estAVerifier: boolean;
+  reponseMagasin: string | null;
+}
+
+export interface ResumeAvis {
+  note: number;
+  nombre: number;
+  source: string;
+  dateReleve: string;
+  lien: string;
 }

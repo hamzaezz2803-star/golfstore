@@ -88,12 +88,13 @@ export function EcranChargement() {
 
       <p className="intro-apparition libelle relative text-sable">{chargement.surtitre}</p>
 
-      <p aria-hidden="true" className="relative font-titre text-[clamp(4rem,16vw,15rem)] leading-[0.85] tracking-[-0.04em]">
+      <p aria-hidden="true" className="relative font-titre text-[clamp(3.4rem,12.5vw,12rem)] leading-[0.88] tracking-[-0.04em]">
         <span className="intro-masque">
-          <span className="intro-mot">Golf</span>
-        </span>{" "}
+          <span className="intro-mot">Pro Golf</span>
+        </span>
+        <br />
         <span className="intro-masque">
-          <em className="intro-mot italic text-mousse [animation-delay:120ms]">Store</em>
+          <em className="intro-mot italic text-mousse [animation-delay:120ms]">Bouskoura</em>
         </span>
       </p>
 
@@ -104,7 +105,8 @@ export function EcranChargement() {
             {chargement.distance}{" "}
             <span ref={distanceRef} className="inline-block w-[3ch] text-right text-[22px] text-craie">
               {INTRO_DISTANCE_DEPART_M}
-            </span>{" "}
+            </span>
+        <br />
             m
           </span>
         </div>

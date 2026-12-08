@@ -1,19 +1,23 @@
 import type { Magasin } from "@/types";
 
 /**
- * Informations du magasin. Les valeurs à null sont affichées « à compléter » :
- * rien n'est inventé (adresse, numéros, horaires, identifiants légaux).
- * Horaires : une ligne par plage, par exemple { jour: 1, ouverture: "10:00", fermeture: "19:00" }.
+ * Informations du magasin, relevées sur sa fiche Google (décembre 2026).
+ * Les valeurs à null sont affichées « à compléter » : rien n'est inventé.
+ * Horaires : une ligne par plage (0 = dimanche). Du mardi au dimanche de 10 h à 20 h, fermé le lundi.
  */
+const JOURS_OUVERTS = [2, 3, 4, 5, 6, 0] as const;
 const MAGASIN: Magasin = {
-  nom: "Golf Store",
-  adresse: null,
-  ville: null,
-  telephone: null,
+  nom: "Pro Golf Bouskoura",
+  adresse: "Centre Commercial les Cyprès",
+  ville: "Bouskoura",
+  telephone: "+212771421441",
   whatsapp: null,
+  instagram: null,
   email: null,
-  lienItineraire: null,
-  horaires: [],
+  codeLocalisation: "F9GW+PC Bouskoura",
+  lienItineraire: "https://www.google.com/maps/search/?api=1&query=Pro%20Golf%20Bouskoura%2C%20Centre%20Commercial%20les%20Cypr%C3%A8s",
+  lienCarte: "https://www.google.com/maps?q=Pro%20Golf%20Bouskoura%2C%20Centre%20Commercial%20les%20Cypr%C3%A8s%2C%20Bouskoura&hl=fr&z=16&output=embed",
+  horaires: JOURS_OUVERTS.map((jour) => ({ jour, ouverture: "10:00", fermeture: "20:00" })),
   raisonSociale: null,
   ice: null,
   rc: null,

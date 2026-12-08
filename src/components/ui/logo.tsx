@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Logo provisoire : drapeau de green et nom du magasin. À remplacer par le vrai logo s'il existe. */
+/** Logo provisoire : drapeau de green et nom du magasin (Pro Golf Bouskoura). À remplacer par le vrai logo s'il existe. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-end gap-2", className)}>
@@ -10,7 +10,7 @@ export function Logo({ className }: { className?: string }) {
         <ellipse cx="4" cy="26" rx="3.6" ry="1.2" fill="currentColor" opacity="0.35" />
       </svg>
       <span className="font-titre text-[24px] leading-none tracking-[-0.02em]">
-        Golf <em className="italic">Store</em>
+        Pro Golf <em className="italic">Bouskoura</em>
       </span>
     </span>
   );

@@ -18,11 +18,11 @@ export function APropos({ numero, total }: { numero: number; total: number }) {
 
       <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-lg cinema:hidden">
         <Image
-          src="/images/parcours/swing-4.jpg"
-          alt="Golfeuse sur l'aire de départ, arbres en arrière-plan"
+          src="/images/parcours/finish-pro.jpg"
+          alt="Golfeur en fin de swing sur le fairway, ciel nuageux"
           fill
           sizes="(max-width: 767px) 100vw, 50vw"
-          className="object-cover object-[31%_50%]"
+          className="object-cover object-[62%_40%]"
         />
       </div>
 

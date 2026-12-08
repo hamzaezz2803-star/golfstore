@@ -23,8 +23,15 @@ const PRODUITS: Produit[] = [
   { id: "putting", nom: "Kit de putting", categorie: "Entraînement", description: "Pour travailler le putting à la maison ou au bureau.", caracteristiques: [{ libelle: "Usage", valeur: "Intérieur" }], photo: { src: "/images/produits/putting.jpg", alt: "Putter et balles sur un tapis d'entraînement", largeur: 1600, hauteur: 1143 }, estExemple: true },
 ];
 
-/** Marques distribuées : à remplir uniquement avec des marques réellement vendues. Vide = section masquée. */
-const MARQUES: Marque[] = [];
+/**
+ * Marques du bandeau. Pour la présentation : liste d'exemple, à remplacer par les marques
+ * réellement distribuées (estExemple: false) et, si possible, leurs logos officiels.
+ */
+const MARQUES: Marque[] = ["Titleist", "Callaway", "TaylorMade", "Ping", "Cobra", "Cleveland", "FootJoy", "Mizuno"].map((nom) => ({
+  nom,
+  logo: null,
+  estExemple: true,
+}));
 
 export function obtenirCategories(): Categorie[] {
   return CATEGORIES;

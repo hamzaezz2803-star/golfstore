@@ -1,9 +1,9 @@
 /** Tous les textes affichés du site, en français. */
 export const TEXTES = {
   meta: {
-    titre: "Golf Store · Matériel de golf et conseils",
+    titre: "Pro Golf Bouskoura · Matériel de golf et conseils",
     description:
-      "Clubs, balles, sacs, chaussures, vêtements et accessoires de golf. Passez au magasin ou écrivez-nous sur WhatsApp pour être conseillé.",
+      "Magasin de golf à Bouskoura (Centre Commercial les Cyprès) : clubs, balles, sacs, chaussures, vêtements et accessoires, avec des conseils adaptés à votre jeu.",
   },
   commun: {
     allerAuContenu: "Aller au contenu",
@@ -17,6 +17,7 @@ export const TEXTES = {
       { libelle: "Le magasin", href: "/#a-propos" },
       { libelle: "Catégories", href: "/#categories" },
       { libelle: "Produits", href: "/produits" },
+      { libelle: "Avis", href: "/#avis" },
       { libelle: "Galerie", href: "/#galerie" },
       { libelle: "Contact", href: "/#contact" },
     ],
@@ -24,12 +25,12 @@ export const TEXTES = {
     ouvrirMenu: "Ouvrir le menu",
     fermerMenu: "Fermer le menu",
     menu: "Menu",
-    accueil: "Golf Store, retour à l'accueil",
+    accueil: "Pro Golf Bouskoura, retour à l'accueil",
     progression: "Progression dans la page",
     principale: "Navigation principale",
   },
   hero: {
-    surtitre: "Magasin de golf",
+    surtitre: "Magasin de golf à Bouskoura",
     titre: ["Tout le matériel de golf,", "et les conseils pour", "bien le choisir."],
     appui:
       "Clubs, balles, sacs, chaussures, vêtements et accessoires. Passez au magasin ou écrivez-nous sur WhatsApp.",
@@ -42,7 +43,7 @@ export const TEXTES = {
     titre: "Le magasin",
     citation: "Un bon club ne se choisit pas sur une photo. Il se prend en main.",
     paragraphes: [
-      "Golf Store réunit tout ce qu'il faut pour jouer : des clubs aux balles, des sacs aux chaussures, des vêtements aux petits accessoires qui changent une partie.",
+      "Au Centre Commercial les Cyprès, Pro Golf Bouskoura réunit tout ce qu'il faut pour jouer : des clubs aux balles, des sacs aux chaussures, des vêtements aux petits accessoires qui changent une partie.",
       "L'histoire du magasin, son équipe et ce qui le distingue seront présentés ici.",
     ],
   },
@@ -77,9 +78,27 @@ export const TEXTES = {
     aucun: "Aucun produit dans cette catégorie pour le moment.",
     afficherTout: "Afficher tous les produits",
   },
+  avis: {
+    titre: "Ce que disent nos clients",
+    intro: "Des avis publics, laissés par des clients du magasin.",
+    sur5: "sur 5",
+    noteAccessible: "Note moyenne",
+    avisSur: "avis sur",
+    releve: "relevé en",
+    voirTous: "Lire tous les avis sur Google",
+    reponse: "Réponse du magasin",
+    aVerifier: "Texte original à reprendre",
+    region: "Avis clients, faire défiler horizontalement",
+    avisGoogle: "Avis Google",
+    precedent: "Avis précédents",
+    suivant: "Avis suivants",
+  },
   marques: {
     titre: "Nos marques",
-    intro: "Les marques distribuées en magasin.",
+    intro: "Les marques que vous trouvez en magasin.",
+    bandeau: "Marques partenaires",
+    pause: "Mettre le défilement en pause",
+    lecture: "Relancer le défilement",
   },
   services: {
     titre: "Pourquoi nous choisir",
@@ -99,17 +118,20 @@ export const TEXTES = {
   },
   contact: {
     titre: "Venir au magasin",
-    intro: "Une question sur un produit, une taille ou une disponibilité ? Le plus simple est de nous écrire.",
+    intro: "Une question sur un produit, une taille ou une disponibilité ? Le plus simple est de nous appeler.",
     adresse: "Adresse",
     telephone: "Téléphone",
     email: "E-mail",
     horaires: "Horaires",
     ferme: "Fermé",
     whatsapp: "Écrire sur WhatsApp",
+    whatsappLibelle: "WhatsApp",
+    instagram: "Instagram",
+    appeler: "Appeler le magasin",
     messageWhatsApp: "Bonjour, j'ai une question pour le magasin.",
     itineraire: "Itinéraire",
     aujourdHui: "Aujourd'hui",
-    planAlt: "Plan stylisé avec un drapeau sur l'emplacement du magasin",
+    planAlt: "Carte Google Maps : emplacement de Pro Golf Bouskoura au Centre Commercial les Cyprès",
   },
   statut: {
     ouvert: "Ouvert",
@@ -136,7 +158,7 @@ export const TEXTES = {
   },
   chargement: {
     statut: "Chargement du site",
-    surtitre: "Magasin de golf",
+    surtitre: "Centre Commercial les Cyprès · Bouskoura",
     distance: "Au drapeau",
     depart: "Départ",
   },
