@@ -134,3 +134,8 @@
     opacity: 0;
   }
 }
+
+/* Les ancres s'arrêtent sous l'en-tête fixe. */
+[data-trou] {
+  scroll-margin-top: 5.5rem;
+}
