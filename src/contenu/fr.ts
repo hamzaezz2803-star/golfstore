@@ -134,6 +134,12 @@ export const TEXTES = {
     ],
     droits: "Tous droits réservés.",
   },
+  chargement: {
+    statut: "Chargement du site",
+    surtitre: "Magasin de golf",
+    distance: "Au drapeau",
+    depart: "Départ",
+  },
   introuvable: {
     titre: "Hors limites",
     texte: "Cette page n'existe pas ou a été déplacée. La balle est sortie du parcours.",

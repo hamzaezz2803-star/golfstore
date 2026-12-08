@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+// L'écran de chargement a son propre test : ici, on fait comme s'il avait déjà été vu.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("golfstore-intro-vue", "1"));
+});
+
 // Parcours principal : découvrir le magasin, ses catégories, la sélection, puis le contact.
 test("le visiteur parcourt le site vitrine jusqu'au contact", async ({ page }) => {
   await page.goto("/");
