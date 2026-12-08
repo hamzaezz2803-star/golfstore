@@ -19,7 +19,7 @@ export function ArcSelection({ produits, whatsapp }: { produits: Produit[]; what
   const { sceneRef, enregistrerCarte, gestionnaires, avancer, indexAffiche, total } = useArc(produits.length);
   const produit = produits[indexAffiche];
   const { selection, commun } = TEXTES;
-  const lienDemande = creerLienWhatsApp(whatsapp, selection.messageWhatsApp + produit.nom) ?? "#contact";
+  const lienDemande = creerLienWhatsApp(whatsapp, selection.messageWhatsApp + produit.nom) ?? "/#contact";
 
   const surClavier = (evenement: KeyboardEvent) => {
     if (evenement.key !== "ArrowLeft" && evenement.key !== "ArrowRight") return;

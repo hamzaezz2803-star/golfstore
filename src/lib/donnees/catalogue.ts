@@ -30,6 +30,11 @@ export function obtenirCategories(): Categorie[] {
   return CATEGORIES;
 }
 
+export function obtenirProduits(): Produit[] {
+  return PRODUITS;
+}
+
+/** Produits mis en avant dans l'arc de l'accueil (pour l'instant, toute la liste). */
 export function obtenirProduitsSelection(): Produit[] {
   return PRODUITS;
 }

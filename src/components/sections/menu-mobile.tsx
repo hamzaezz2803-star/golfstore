@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { Menu, X } from "lucide-react";
@@ -34,26 +35,26 @@ export function MenuMobile() {
           <nav aria-label={TEXTES.navigation.principale} className="relative mt-12 flex-1">
             <ol className="flex flex-col gap-2">
               {TEXTES.navigation.liens.map((lien, index) => (
-                <li key={lien.ancre}>
-                  <a
-                    href={lien.ancre}
+                <li key={lien.href}>
+                  <Link
+                    href={lien.href}
                     onClick={() => setEstOuvert(false)}
                     className="flex items-baseline gap-4 border-b border-craie/15 py-4"
                   >
                     <span className="chiffres text-[15px] text-mousse">{String(index + 1).padStart(2, "0")}</span>
                     <span className="font-titre text-[40px] leading-none">{lien.libelle}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ol>
           </nav>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setEstOuvert(false)}
             className="relative mt-10 inline-flex min-h-12 items-center justify-center rounded-md bg-mousse px-5 font-medium text-pin"
           >
             {TEXTES.navigation.boutonPrincipal}
-          </a>
+          </Link>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -31,3 +31,15 @@ test("une adresse inconnue affiche la page 404", async ({ page }) => {
   expect(reponse?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hors limites");
 });
+
+test("la sélection mène à la page produits, filtrable par catégorie", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Voir tous les produits" }).click();
+  await expect(page).toHaveURL(/\/produits$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nos produits");
+  await expect(page.getByRole("article")).toHaveCount(7);
+
+  await page.getByRole("button", { name: "Clubs", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(2);
+  await expect(page.getByText("2 produits")).toBeVisible();
+});
