@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postinstall": "node scripts/copier-worker-carte.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

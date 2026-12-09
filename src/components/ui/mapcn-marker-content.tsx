@@ -25,6 +25,9 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
+// Worker servi depuis public/ (copié par scripts/copier-worker-carte.mjs) : Turbopack ne l'empaquette pas.
+if (typeof window !== "undefined") MapLibreGL.setWorkerUrl("/vendor/maplibre-gl-worker.mjs");
+
 const defaultStyles = {
   dark: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
   light: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
@@ -183,7 +186,6 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     map.on("styledata", styleDataHandler);
     map.on("move", moveHandler);
     // La carte ne peut être créée qu'une fois le conteneur dans le DOM : l'instance est donc posée ici.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMapInstance(map);
 
     return () => {
@@ -204,7 +206,6 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     if (initialRef.current.resolvedTheme === resolvedTheme) return;
     initialRef.current.resolvedTheme = resolvedTheme;
     const nextStyle = resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsStyleLoaded(false);
     mapInstance.setStyle(nextStyle);
   }, [resolvedTheme, mapStyles, mapInstance]);
