@@ -31,7 +31,7 @@ export function Contact({ magasin, numero, total }: { magasin: Magasin; numero: 
   const adresse = [magasin.adresse, magasin.ville].filter(Boolean).join(", ");
 
   return (
-    <section id="contact" data-trou aria-labelledby="contact-titre" className="sur-sombre relative overflow-hidden bg-pin py-24 text-craie md:py-36">
+    <section id="contact" data-trou aria-labelledby="contact-titre" className="sur-sombre relative overflow-hidden bg-pin py-16 text-craie md:py-28">
       <CourbesNiveau className="absolute inset-0 size-full text-mousse/10" graine={2.5} />
       <div className="relative mx-auto grid max-w-[1440px] gap-16 px-5 md:px-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
@@ -79,9 +79,6 @@ export function Contact({ magasin, numero, total }: { magasin: Magasin; numero: 
               ) : (
                 <ACompleter />
               )}
-            </Ligne>
-            <Ligne libelle={contact.email}>
-              {magasin.email ? <a href={`mailto:${magasin.email}`} className="hover:underline">{magasin.email}</a> : <ACompleter />}
             </Ligne>
           </dl>
         </div>

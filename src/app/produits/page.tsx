@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function PageProduits() {
   const { produits: textes } = TEXTES;
+  const magasin = obtenirMagasin();
   return (
     <>
       <header className="relative overflow-hidden border-b border-encre/10 pt-40 pb-16 md:pt-48 md:pb-20">
@@ -22,7 +23,7 @@ export default function PageProduits() {
         </div>
       </header>
       <section aria-label={textes.titre} className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
-        <ListeProduits produits={obtenirProduits()} whatsapp={obtenirMagasin().whatsapp} />
+        <ListeProduits produits={obtenirProduits()} whatsapp={magasin.whatsapp} telephone={magasin.telephone} />
       </section>
     </>
   );

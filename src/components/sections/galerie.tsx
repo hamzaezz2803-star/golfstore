@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { EnTeteSection } from "@/components/ui/en-tete-section";
+import { Etiquette } from "@/components/ui/etiquette";
 import { TEXTES } from "@/contenu/fr";
 import { cn } from "@/lib/utils";
 import type { PhotoGalerie } from "@/types";
@@ -29,9 +30,12 @@ const TUILES = [
 export function Galerie({ photos, numero, total }: GalerieProps) {
   const { galerie } = TEXTES;
   return (
-    <section id="galerie" data-trou aria-labelledby="galerie-titre" className="bg-sable/40 py-24 md:py-36">
+    <section id="galerie" data-trou aria-labelledby="galerie-titre" className="bg-sable/40 py-16 md:py-28">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <EnTeteSection id="galerie" numero={numero} total={total} titre={galerie.titre} intro={galerie.intro} />
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <EnTeteSection id="galerie" numero={numero} total={total} titre={galerie.titre} intro={galerie.intro} />
+          <Etiquette texte={TEXTES.commun.exemple} />
+        </div>
         <ul className="mosaique mt-12 md:mt-16">
           {photos.slice(0, TUILES.length).map((photo, index) => {
             const tuile = TUILES[index];

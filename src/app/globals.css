@@ -100,19 +100,6 @@
   transform: none;
 }
 
-/* Ligne de scan de la vitrine (sélection). */
-.ligne-scan {
-  background: linear-gradient(90deg, transparent, #fff 18%, #fff 82%, transparent);
-  box-shadow:
-    0 0 18px 4px rgb(255 255 255 / 0.7),
-    0 0 50px 8px rgb(157 181 138 / 0.45);
-}
-
-.grille-scan {
-  background: repeating-linear-gradient(0deg, transparent 0 5px, rgb(255 255 255 / 0.2) 5px 6px);
-  mix-blend-mode: screen;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .revele {
     opacity: 1;
