@@ -40,3 +40,12 @@ Identifiants Unsplash (`https://images.unsplash.com/photo-<identifiant>`) :
 
 Certaines photos montrent des marques (logos sur les clubs ou les balles) : à remplacer par des photos du magasin si ces marques ne sont pas distribuées.
 
+
+## Carte du magasin
+
+| Élément | Source | Licence |
+|---|---|---|
+| `src/components/ui/mapcn-marker-content.tsx` | Composant « mapcn marker content » fourni par le client, adapté au projet | **Licence d'origine à confirmer** |
+| MapLibre GL JS (`maplibre-gl`, worker copié dans `public/vendor/`) | maplibre.org | BSD 3-Clause |
+| Fonds de carte Positron et Dark Matter | CARTO (basemaps.cartocdn.com) | Attribution « © CARTO » et « © OpenStreetMap » affichée sur la carte. **Conditions d'usage commercial de CARTO à vérifier** avant la mise en ligne |
+| Données cartographiques | OpenStreetMap | ODbL, attribution obligatoire (affichée sur la carte) |

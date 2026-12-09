@@ -52,3 +52,13 @@ test("le guide compose un sac selon le profil choisi", async ({ page }) => {
   await expect(guide.getByText("14", { exact: true })).toBeVisible();
   await expect(guide.getByText("Wedges 52°, 56° et 60°")).toBeVisible();
 });
+
+test("le visiteur passe en thème sombre et le choix est gardé", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/\blight\b/);
+  await page.getByRole("button", { name: "Passer au thème sombre" }).click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(page.getByRole("button", { name: "Passer au thème clair" })).toBeVisible();
+});
