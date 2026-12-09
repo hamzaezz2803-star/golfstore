@@ -262,3 +262,41 @@ html[data-intro="oui"]:not([data-intro-sortie]) [data-hero-texte] > * {
     animation: none;
   }
 }
+
+/*
+ * Thème sombre : les couleurs de fond et de texte s'inversent (fond vert nuit, texte ivoire),
+ * l'or devient la couleur d'action. Classe `dark` posée sur <html> par le script du layout.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-craie: #0f1d16;
+  --color-encre: #f4f0e6;
+  --color-ardoise: #b5ad9f;
+  --color-drapeau: #c5a15b;
+  --color-fairway: #c5a15b;
+  --color-fairway-fonce: #d9bb7a;
+  --color-trait: #24352c;
+  --color-attention: #e0b45a;
+}
+
+/* Les surfaces vert forêt gardent leurs couleurs d'origine dans les deux thèmes. */
+.dark .sur-sombre {
+  --color-craie: #f4f0e6;
+  --color-encre: #332b24;
+  --color-ardoise: #5e554b;
+  --color-drapeau: #86632a;
+  --color-fairway: #123d2b;
+  --color-fairway-fonce: #0b2a1d;
+  --color-trait: #ddd5c3;
+  --color-attention: #7f580b;
+}
+
+/* Changement de thème en douceur, sauf si le visiteur réduit les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+}

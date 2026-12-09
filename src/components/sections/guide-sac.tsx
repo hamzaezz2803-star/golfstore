@@ -39,7 +39,7 @@ export function GuideSac({ niveaux, numero, total }: GuideSacProps) {
                   className={cn(
                     "group flex min-h-16 cursor-pointer items-center gap-5 rounded-lg border px-5 py-4 transition-colors duration-200",
                     "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-drapeau",
-                    n.id === idNiveau ? "border-pin bg-pin text-craie" : "border-encre/15 hover:border-encre/40",
+                    n.id === idNiveau ? "sur-sombre border-pin bg-pin text-craie" : "border-encre/15 hover:border-encre/40",
                   )}
                 >
                   <input type="radio" name="niveau" value={n.id} checked={n.id === idNiveau} onChange={() => setIdNiveau(n.id)} className="sr-only" />

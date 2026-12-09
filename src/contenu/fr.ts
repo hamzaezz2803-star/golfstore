@@ -5,6 +5,10 @@ export const TEXTES = {
     description:
       "Magasin de golf à Bouskoura (Centre Commercial les Cyprès) : clubs, balles, sacs, chaussures, vêtements et accessoires, avec des conseils adaptés à votre jeu.",
   },
+  theme: {
+    versClair: "Passer au thème clair",
+    versSombre: "Passer au thème sombre",
+  },
   commun: {
     allerAuContenu: "Aller au contenu",
     aCompleter: "À compléter",

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Flag } from "lucide-react";
 import { MenuMobile } from "@/components/sections/menu-mobile";
+import { BoutonTheme } from "@/components/ui/bouton-theme";
 import { LienBouton } from "@/components/ui/lien-bouton";
 import { Logo } from "@/components/ui/logo";
 import { TEXTES } from "@/contenu/fr";
@@ -58,7 +59,7 @@ export function Entete() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
-        estSurFond ? "bg-craie/95 text-encre backdrop-blur-sm" : "text-craie",
+        estSurFond ? "bg-craie/95 text-encre backdrop-blur-sm" : "sur-sombre text-craie",
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
@@ -80,6 +81,7 @@ export function Entete() {
           <LienBouton href="/produits" variante={estSurFond ? "contour" : "contour-sombre"} className="hidden sm:inline-flex">
             {TEXTES.navigation.boutonPrincipal}
           </LienBouton>
+          <BoutonTheme />
           <MenuMobile />
         </div>
       </div>
