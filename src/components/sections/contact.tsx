@@ -84,27 +84,32 @@ export function Contact({ magasin, numero, total }: { magasin: Magasin; numero: 
           </dl>
         </div>
 
-        <div className="flex flex-col gap-10 lg:col-span-5 lg:col-start-8 lg:mt-24">
-          {magasin.coordonnees ? (
-            <CarteMagasin
-              latitude={magasin.coordonnees.latitude}
-              longitude={magasin.coordonnees.longitude}
-              nom={magasin.nom}
-              adresse={adresse}
-              lienItineraire={magasin.lienItineraire}
-            />
-          ) : (
-            magasin.lienItineraire && (
-              <LienBouton href={magasin.lienItineraire} variante="contour-sombre" className="self-start" icone={<Navigation aria-hidden="true" className="size-4" />}>
-                {contact.itineraire}
-              </LienBouton>
-            )
-          )}
-          <div>
-            <h3 className="libelle mb-3 text-sable">{contact.horaires}</h3>
-            {magasin.horaires.length > 0 ? <TableauHoraires horaires={magasin.horaires} /> : <ACompleter />}
-          </div>
+        <div className="lg:col-span-5 lg:col-start-8 lg:mt-24">
+          <h3 className="libelle mb-3 text-sable">{contact.horaires}</h3>
+          {magasin.horaires.length > 0 ? <TableauHoraires horaires={magasin.horaires} /> : <ACompleter />}
         </div>
+      </div>
+
+      {/* Carte en bande horizontale, sur toute la largeur du contenu. */}
+      <div className="relative mx-auto mt-16 max-w-[1440px] px-5 md:mt-20 md:px-10">
+        {magasin.coordonnees ? (
+          <CarteMagasin
+            latitude={magasin.coordonnees.latitude}
+            longitude={magasin.coordonnees.longitude}
+            nom={magasin.nom}
+            adresse={adresse}
+            codeLocalisation={magasin.codeLocalisation}
+            horaires={contact.horairesResume}
+            telephone={magasin.telephone}
+            lienItineraire={magasin.lienItineraire}
+          />
+        ) : (
+          magasin.lienItineraire && (
+            <LienBouton href={magasin.lienItineraire} variante="contour-sombre" icone={<Navigation aria-hidden="true" className="size-4" />}>
+              {contact.itineraire}
+            </LienBouton>
+          )
+        )}
       </div>
     </section>
   );

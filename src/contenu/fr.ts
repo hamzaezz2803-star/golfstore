@@ -141,6 +141,7 @@ export const TEXTES = {
     messageWhatsApp: "Bonjour, j'ai une question pour le magasin.",
     itineraire: "Itinéraire",
     aujourdHui: "Aujourd'hui",
+    horairesResume: "Du mardi au dimanche, 10:00 à 20:00. Fermé le lundi.",
     carte: {
       description: "Carte : Pro Golf Bouskoura, au Centre Commercial les Cyprès à Bouskoura",
       aideCtrl: "Ctrl + molette pour zoomer sur la carte",
@@ -149,6 +150,9 @@ export const TEXTES = {
       zoomPlus: "Zoomer",
       zoomMoins: "Dézoomer",
       sources: "Afficher les sources de la carte",
+      adresse: "Adresse",
+      horaires: "Horaires",
+      telephone: "Téléphone",
     },
   },
   statut: {
