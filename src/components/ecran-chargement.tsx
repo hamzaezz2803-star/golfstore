@@ -119,7 +119,7 @@ export function EcranChargement() {
               className="absolute top-1/2 left-0 size-3 -translate-y-1/2 rounded-full bg-craie shadow-[0_0_0_3px_rgb(244_241_232/0.18)]"
             />
           </span>
-          <Flag aria-hidden="true" className="size-5 fill-drapeau text-sable" />
+          <Flag aria-hidden="true" className="size-5 fill-sable text-sable" />
         </div>
       </div>
     </div>

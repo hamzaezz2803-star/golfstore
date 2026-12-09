@@ -27,7 +27,7 @@ Le site est construit comme un parcours de **9 trous** (un « aller ») :
 - les informations pratiques (horaires, caractéristiques produits) sont présentées comme une **carte de score** : grille fine, chiffres condensés, alignements stricts ;
 - la progression du visiteur est montrée par **une balle qui avance du départ vers le drapeau** dans la navigation.
 
-Ambiance : *matin sur le parcours*. Lumière franche, papier crème, vert profond, une seule touche de rouge drapeau. Élégant, précis, jamais tape-à-l'œil.
+Ambiance : *matin sur le parcours*. Lumière franche, papier crème, vert profond, des touches d'or antique. Élégant, précis, jamais tape-à-l'œil.
 
 ### 1.3 Palette
 
@@ -35,18 +35,19 @@ Définie une seule fois en variables CSS (thème Tailwind 4). Contrastes calcul�
 
 | Nom | Hex | Rôle |
 |---|---|---|
-| **Craie** | `#F4F1E8` | Fond clair principal (papier de carte de score) |
-| **Encre** | `#141611` | Texte principal (16,1:1 sur Craie) |
-| **Ardoise** | `#595E55` | Texte secondaire (5,9:1 sur Craie) |
-| **Pin** | `#0F2A1D` | Fond sombre des sections immersives, pied de page |
-| **Fairway** | `#3E6B34` | Couleur primaire : bouton principal, liens (5,5:1 sur Craie) |
-| **Sable** | `#DCCBA6` | Fonds secondaires (bunker), texte sur Pin (9,6:1) |
-| **Mousse** | `#9DB58A` | Accents sur fond sombre (6,9:1 sur Pin) |
-| **Drapeau** | `#B83220` | Accent rare : numéros de trous, drapeau, focus (5,3:1 sur Craie) |
+| **Craie** (Warm Ivory) | `#F4F0E6` | Fond clair principal |
+| **Encre** (Dark Walnut) | `#332B24` | Texte principal (12,2:1 sur Craie) |
+| **Ardoise** | `#5E554B` | Texte secondaire, dérivé du noyer (6,4:1 sur Craie) |
+| **Pin** (Deep Forest Green) | `#123D2B` | Fonds sombres, bouton principal (10,7:1 avec Craie) |
+| **Pin clair** (Pine Green) | `#263B32` | Cartes et surfaces sur fond sombre |
+| **Fairway** | `#123D2B` | Bouton principal et liens, même vert que Pin |
+| **Sable** (Antique Gold) | `#C5A15B` | Couleur signature : bouton sur fond sombre, accents, texte sur Pin (5,0:1) |
+| **Mousse** (Sage) | `#A8B39B` | « Bouskoura » en italique, accents sur fond sombre (5,6:1 sur Pin) |
+| **Drapeau** (or foncé) | `#86632A` | Or lisible sur fond clair : numéros, onglet actif (4,8:1 sur Craie) |
 
 Règles d'usage :
-- environ 70 % Craie, 20 % Pin, 10 % le reste. Le rouge Drapeau ne dépasse jamais un ou deux éléments par écran ;
-- le Drapeau **n'est jamais utilisé sur fond Pin** (2,6:1, insuffisant) : sur fond sombre, l'accent devient Mousse ou Sable ;
+- environ 70 % Craie, 20 % Pin, 10 % le reste. L'or reste un accent : un ou deux éléments par écran ;
+- sur fond Pin, l'or utilisé est Sable (#C5A15B) ; sur fond clair, c'est Drapeau (#86632A), seul or assez contrasté pour du texte ;
 - aucun dégradé, sauf un voile sombre uni sur les vidéos pour garantir la lisibilité du texte ;
 - statuts : succès (Fairway + icône), attention (`#9A6A0E` + icône), erreur (Drapeau + icône), toujours avec un libellé.
 

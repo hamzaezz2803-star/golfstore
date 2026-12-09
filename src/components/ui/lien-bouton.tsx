@@ -9,7 +9,7 @@ const STYLES: Record<Variante, string> = {
   principal: "bg-fairway text-craie hover:bg-fairway-fonce",
   contour: "border border-encre/30 text-encre hover:border-encre",
   fantome: "text-encre underline-offset-[6px] hover:underline",
-  "principal-sombre": "bg-mousse text-pin hover:bg-sable",
+  "principal-sombre": "bg-sable text-pin hover:bg-craie",
   "contour-sombre": "border border-craie/40 text-craie hover:border-craie",
 };
 

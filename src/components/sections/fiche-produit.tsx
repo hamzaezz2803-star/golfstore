@@ -19,7 +19,7 @@ export function FicheProduit({ produit, whatsapp, telephone }: FicheProduitProps
 
   return (
     <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-[#e9e6dc]">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-trait">
         <Image
           src={produit.photo.src}
           alt={produit.photo.alt}

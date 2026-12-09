@@ -27,13 +27,8 @@ Identifiants Unsplash (`https://images.unsplash.com/photo-<identifiant>`) :
 | Fichier | Identifiant |
 |---|---|
 | `images/parcours/finish-pro.jpg` | 1535131749006-b7f58c99034b |
-| `images/galerie/parcours-links.jpg` | 1592919505780-303950717480 |
 | `images/galerie/coucher-soleil.jpg` | 1593282153762-a41e3cceb06c |
-| `images/galerie/balle-trou.jpg` | 1587174486073-ae5e5cff23aa |
 | `images/galerie/fers.jpg` | 1530028828-25e8270793c5 |
-| `images/galerie/swing-sous-bois.jpg` | 1633597468433-fdb200b73f62 |
-| `images/galerie/depart-driver.jpg` | 1591491680738-eae9159fced6 |
-| `images/galerie/balle-drapeau.jpg` | 1584837140804-599306fb37f9 |
 | `images/galerie/backswing.jpg` | 1611374243147-44a702c2d44c |
 | `images/produits/fers.jpg` | 1562204320-c7f5f2a04156 |
 | `images/produits/wedge.jpg` | 1593111774642-a746f5006b7b |
@@ -45,3 +40,12 @@ Identifiants Unsplash (`https://images.unsplash.com/photo-<identifiant>`) :
 
 Certaines photos montrent des marques (logos sur les clubs ou les balles) : à remplacer par des photos du magasin si ces marques ne sont pas distribuées.
 
+
+## Carte du magasin
+
+| Élément | Source | Licence |
+|---|---|---|
+| `src/components/ui/mapcn-marker-content.tsx` | Composant « mapcn marker content » fourni par le client, adapté au projet | **Licence d'origine à confirmer** |
+| MapLibre GL JS (`maplibre-gl`, worker copié dans `public/vendor/`) | maplibre.org | BSD 3-Clause |
+| Fonds de carte Positron et Dark Matter | CARTO (basemaps.cartocdn.com) | Attribution « © CARTO » et « © OpenStreetMap » affichée sur la carte. **Conditions d'usage commercial de CARTO à vérifier** avant la mise en ligne |
+| Données cartographiques | OpenStreetMap | ODbL, attribution obligatoire (affichée sur la carte) |

@@ -4,20 +4,20 @@
 /* Mise en scène « cinéma » : écran large et animations autorisées. */
 @custom-variant cinema (@media (min-width: 768px) and (prefers-reduced-motion: no-preference));
 
-/* Palette « carnet de parcours » : définie une seule fois ici. */
+/* Palette Pro Golf Bouskoura : vert forêt, or antique, ivoire, vert pin, sauge, noyer. Définie une seule fois ici. */
 @theme {
-  --color-craie: #f4f1e8;
-  --color-encre: #141611;
-  --color-ardoise: #595e55;
-  --color-pin: #0f2a1d;
-  --color-pin-clair: #1a3a2a;
-  --color-fairway: #3e6b34;
-  --color-fairway-fonce: #2f5427;
-  --color-sable: #dccba6;
-  --color-mousse: #9db58a;
-  --color-drapeau: #b83220;
-  --color-attention: #9a6a0e;
-  --color-trait: #d9d3c3;
+  --color-craie: #f4f0e6;
+  --color-encre: #332b24;
+  --color-ardoise: #5e554b;
+  --color-pin: #123d2b;
+  --color-pin-clair: #263b32;
+  --color-fairway: #123d2b;
+  --color-fairway-fonce: #0b2a1d;
+  --color-sable: #c5a15b;
+  --color-mousse: #a8b39b;
+  --color-drapeau: #86632a;
+  --color-attention: #7f580b;
+  --color-trait: #ddd5c3;
 
   --font-titre: var(--font-newsreader), Georgia, serif;
   --font-texte: var(--font-archivo), system-ui, sans-serif;
@@ -243,35 +243,60 @@ html[data-intro="oui"]:not([data-intro-sortie]) [data-hero-texte] > * {
   }
 }
 
-/* Galerie en mosaïque : chaque photo occupe une zone nommée (a à h). */
-.mosaique {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: clamp(140px, 40vw, 200px);
-  grid-template-areas:
-    "a a"
-    "a a"
-    "b c"
-    "b d"
-    "e g"
-    "e g"
-    "f f"
-    "h h";
+
+/* Guide du sac : la composition réapparaît en douceur à chaque changement de profil. */
+.apparition-guide > * {
+  animation: montee-guide 600ms var(--ease-golf) both;
 }
-@media (min-width: 768px) {
-  .mosaique {
-    gap: 1rem;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: clamp(120px, 13vw, 200px);
-    grid-template-areas:
-      "a a a a b b"
-      "a a a a b b"
-      "c c d d b b"
-      "c c d d e e"
-      "f f f f e e"
-      "f f f f e e"
-      "g g h h h h"
-      "g g h h h h";
+.apparition-guide > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+@keyframes montee-guide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apparition-guide > * {
+    animation: none;
+  }
+}
+
+/*
+ * Thème sombre : les couleurs de fond et de texte s'inversent (fond vert nuit, texte ivoire),
+ * l'or devient la couleur d'action. Classe `dark` posée sur <html> par le script du layout.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-craie: #0f1d16;
+  --color-encre: #f4f0e6;
+  --color-ardoise: #b5ad9f;
+  --color-drapeau: #c5a15b;
+  --color-fairway: #c5a15b;
+  --color-fairway-fonce: #d9bb7a;
+  --color-trait: #24352c;
+  --color-attention: #e0b45a;
+}
+
+/* Les surfaces vert forêt gardent leurs couleurs d'origine dans les deux thèmes. */
+.dark .sur-sombre {
+  --color-craie: #f4f0e6;
+  --color-encre: #332b24;
+  --color-ardoise: #5e554b;
+  --color-drapeau: #86632a;
+  --color-fairway: #123d2b;
+  --color-fairway-fonce: #0b2a1d;
+  --color-trait: #ddd5c3;
+  --color-attention: #7f580b;
+}
+
+/* Changement de thème en douceur, sauf si le visiteur réduit les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
   }
 }

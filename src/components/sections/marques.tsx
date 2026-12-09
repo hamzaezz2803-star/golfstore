@@ -25,7 +25,7 @@ function ListeMarques({ marques, copie = false }: { marques: Marque[]; copie?: b
           ) : (
             <span className="font-titre text-[clamp(2.25rem,5vw,4rem)] leading-none tracking-[-0.02em] whitespace-nowrap">{marque.nom}</span>
           )}
-          <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-drapeau" />
+          <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-sable" />
         </li>
       ))}
     </ul>

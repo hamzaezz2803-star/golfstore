@@ -21,8 +21,8 @@ export interface Magasin {
   codeLocalisation: string | null;
   email: string | null;
   lienItineraire: string | null;
-  /** Adresse d'intégration de la carte Google Maps (iframe). */
-  lienCarte: string | null;
+  /** Position du magasin (décodée du Plus Code), pour la carte. */
+  coordonnees: { latitude: number; longitude: number } | null;
   horaires: PlageHoraire[];
   raisonSociale: string | null;
   ice: string | null;
@@ -58,10 +58,6 @@ export interface Marque {
   logo: Photo | null;
   /** Marque de présentation : à remplacer par une marque réellement distribuée. */
   estExemple: boolean;
-}
-
-export interface PhotoGalerie extends Photo {
-  legende: string;
 }
 
 export interface StatutOuverture {

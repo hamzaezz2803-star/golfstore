@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "postinstall": "node scripts/copier-worker-carte.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -16,6 +17,7 @@
     "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "lucide-react": "^1.89.0",
+    "maplibre-gl": "^6.21.0",
     "next": "16.5.1",
     "radix-ui": "^1.8.4",
     "react": "19.3.1",
