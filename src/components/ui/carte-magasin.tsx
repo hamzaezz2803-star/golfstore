@@ -11,6 +11,7 @@ import {
   MarkerTooltip,
   useMap,
 } from "@/components/ui/mapcn-marker-content";
+import { CourbesNiveau } from "@/components/ui/courbes-niveau";
 import { TEXTES } from "@/contenu/fr";
 import { creerLienTelephone, formaterTelephone } from "@/lib/metier/contact";
 
@@ -70,6 +71,7 @@ export function CarteMagasin({
       <figcaption className="sr-only">{carte.description}</figcaption>
       <div className="relative h-[340px] md:h-[520px]" data-lenis-prevent>
         <Map
+          fallback={<PlanDeSecours nom={nom} message={carte.indisponible} />}
           center={[longitude, latitude]}
           zoom={ZOOM_MAGASIN}
           cooperativeGestures
@@ -191,6 +193,20 @@ function InfoCarte({
         {libelle}
       </p>
       <div className="mt-1.5 text-[16px]">{children}</div>
+    </div>
+  );
+}
+
+/** Plan stylisé, affiché quand le navigateur ne peut pas dessiner la carte (WebGL2 indisponible). */
+function PlanDeSecours({ nom, message }: { nom: string; message: string }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-pin-clair text-craie lg:pb-32">
+      <CourbesNiveau className="absolute inset-0 size-full text-mousse/25" graine={7} />
+      <span className="relative flex size-12 items-center justify-center rounded-full border-2 border-craie bg-pin shadow-lg">
+        <Flag aria-hidden="true" className="size-5 fill-sable text-sable" />
+      </span>
+      <p className="relative rounded-md bg-pin px-3 py-1.5 font-titre text-[18px]">{nom}</p>
+      <p className="relative max-w-xs px-5 text-center text-[15px] text-craie/80">{message}</p>
     </div>
   );
 }

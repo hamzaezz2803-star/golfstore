@@ -150,6 +150,7 @@ export const TEXTES = {
       zoomPlus: "Zoomer",
       zoomMoins: "Dézoomer",
       sources: "Afficher les sources de la carte",
+      indisponible: "La carte interactive ne peut pas s'afficher sur ce navigateur. Utilisez le bouton Itinéraire.",
       adresse: "Adresse",
       horaires: "Horaires",
       telephone: "Téléphone",

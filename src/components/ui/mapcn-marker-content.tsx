@@ -104,6 +104,8 @@ type MapProps = {
   viewport?: Partial<MapViewport>;
   onViewportChange?: (viewport: MapViewport) => void;
   loading?: boolean;
+  /** Affiché à la place de la carte si le navigateur ne peut pas la dessiner (WebGL2 absent ou désactivé). */
+  fallback?: ReactNode;
 } & Omit<MapLibreGL.MapOptions, "container" | "style">;
 
 function DefaultLoader() {
@@ -129,13 +131,14 @@ function getViewport(map: MapLibreGL.Map): MapViewport {
 }
 
 const Map = forwardRef<MapRef, MapProps>(function Map(
-  { children, className, theme: themeProp, styles, viewport, onViewportChange, loading = false, ...props },
+  { children, className, theme: themeProp, styles, viewport, onViewportChange, loading = false, fallback = null, ...props },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mapInstance, setMapInstance] = useState<MapLibreGL.Map | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isStyleLoaded, setIsStyleLoaded] = useState(false);
+  const [isUnsupported, setIsUnsupported] = useState(false);
   const styleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const internalUpdateRef = useRef(false);
   const resolvedTheme = useResolvedTheme(themeProp);
@@ -164,14 +167,24 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   useEffect(() => {
     if (!containerRef.current) return;
     const initial = initialRef.current;
-    const map = new MapLibreGL.Map({
-      container: containerRef.current,
-      style: initial.resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light,
-      renderWorldCopies: false,
-      attributionControl: { compact: true },
-      ...initial.props,
-      ...initial.viewport,
-    });
+    let map: MapLibreGL.Map;
+    try {
+      map = new MapLibreGL.Map({
+        container: containerRef.current,
+        style: initial.resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light,
+        renderWorldCopies: false,
+        attributionControl: { compact: true },
+        ...initial.props,
+        ...initial.viewport,
+      });
+    } catch (erreur) {
+      // Sans WebGL2 (navigateur ancien, accélération graphique coupée), MapLibre ne peut pas dessiner la carte.
+      console.warn("Carte indisponible :", erreur);
+      // L'échec n'est connu qu'en créant la carte, ce qui exige le conteneur déjà dans le DOM.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsUnsupported(true);
+      return;
+    }
 
     const styleDataHandler = () => {
       clearStyleTimeout();
@@ -220,6 +233,8 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   }, [mapInstance, viewport]);
 
   const contextValue = useMemo(() => ({ map: mapInstance, isLoaded: isLoaded && isStyleLoaded }), [mapInstance, isLoaded, isStyleLoaded]);
+
+  if (isUnsupported) return <div className={cn("relative h-full w-full", className)}>{fallback}</div>;
 
   return (
     <MapContext.Provider value={contextValue}>
