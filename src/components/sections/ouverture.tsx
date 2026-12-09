@@ -80,10 +80,10 @@ export function Ouverture({ numeroAPropos, total, horaires }: OuvertureProps) {
               <div className="max-w-md">
                 <p className="text-[17px] text-craie/85 md:text-[18px]">{TEXTES.hero.appui}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <LienBouton href="#contact" variante="principal-sombre" avecFleche>
-                    {TEXTES.navigation.boutonPrincipal}
+                  <LienBouton href="/produits" variante="principal-sombre" avecFleche>
+                    {TEXTES.hero.boutonBoutique}
                   </LienBouton>
-                  <LienBouton href="#categories" variante="contour-sombre">
+                  <LienBouton href="#contact" variante="contour-sombre">
                     {TEXTES.hero.lienSecondaire}
                   </LienBouton>
                 </div>

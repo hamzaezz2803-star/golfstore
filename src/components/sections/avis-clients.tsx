@@ -3,7 +3,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { EnTeteSection } from "@/components/ui/en-tete-section";
-import { Etiquette } from "@/components/ui/etiquette";
 import { Etoiles } from "@/components/ui/etoiles";
 import { LienBouton } from "@/components/ui/lien-bouton";
 import { TEXTES } from "@/contenu/fr";
@@ -32,7 +31,7 @@ export function AvisClients({ resume, avis, numero, total }: AvisClientsProps) {
   };
 
   return (
-    <section id="avis" data-trou aria-labelledby="avis-titre" className="overflow-hidden border-t border-encre/10 bg-sable/25 py-24 md:py-32">
+    <section id="avis" data-trou aria-labelledby="avis-titre" className="overflow-hidden border-t border-encre/10 bg-sable/25 py-16 md:py-28">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-5 md:px-10">
         <EnTeteSection id="avis" numero={numero} total={total} titre={textes.titre} intro={textes.intro} />
         <div className="flex gap-3">
@@ -91,13 +90,11 @@ export function AvisClients({ resume, avis, numero, total }: AvisClientsProps) {
                 <p>{un.texte}</p>
               </blockquote>
               {un.mention && <p className="mt-3 text-[14px] text-ardoise italic">{un.mention}</p>}
-              {un.estAVerifier && <Etiquette texte={textes.aVerifier} className="mt-4 self-start" />}
               {un.reponseMagasin && (
                 <div className="mt-auto pt-6">
                   <div className="rounded-md bg-sable/40 p-4">
                     <p className="libelle text-fairway">{textes.reponse}</p>
                     <p className="mt-2 text-[16px] text-ardoise">{un.reponseMagasin}</p>
-                    <Etiquette texte={textes.aVerifier} className="mt-3" />
                   </div>
                 </div>
               )}

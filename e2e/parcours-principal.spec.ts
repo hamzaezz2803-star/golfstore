@@ -5,22 +5,16 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("golfstore-intro-vue", "1"));
 });
 
-// Parcours principal : découvrir le magasin, ses catégories, la sélection, puis le contact.
+// Parcours principal : découvrir le magasin, filtrer la vitrine produits, puis le contact.
 test("le visiteur parcourt le site vitrine jusqu'au contact", async ({ page }) => {
   await page.goto("/");
-
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Tout le matériel de golf");
 
-  const clubs = page.getByRole("button", { name: /Clubs/ });
-  await clubs.click();
-  await expect(clubs).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("img", { name: "Deux wedges posés sur le gazon" })).toBeVisible();
-
-  const selection = page.locator("#selection");
-  await selection.scrollIntoViewIfNeeded();
-  await expect(selection.getByRole("heading", { level: 3 })).toContainText("Série de fers");
-  await selection.getByRole("button", { name: "Produit suivant" }).click();
-  await expect(selection.getByRole("heading", { level: 3 })).toContainText("Wedge", { timeout: 10_000 });
+  const vitrine = page.locator("#produits");
+  await vitrine.scrollIntoViewIfNeeded();
+  await expect(vitrine.getByRole("article")).toHaveCount(4);
+  await vitrine.getByRole("button", { name: "Clubs", exact: true }).click();
+  await expect(vitrine.getByRole("article")).toHaveCount(2);
 
   await expect(page.locator("#contact").getByRole("heading", { level: 2 })).toHaveText("Venir au magasin");
 });
@@ -37,9 +31,9 @@ test("une adresse inconnue affiche la page 404", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hors limites");
 });
 
-test("la sélection mène à la page produits, filtrable par catégorie", async ({ page }) => {
+test("la vitrine mène à la boutique, filtrable par catégorie", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Voir tous les produits" }).click();
+  await page.getByRole("link", { name: "Voir toute la boutique" }).click();
   await expect(page).toHaveURL(/\/produits$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nos produits");
   await expect(page.getByRole("article")).toHaveCount(7);

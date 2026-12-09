@@ -36,13 +36,6 @@ export interface Photo {
   hauteur: number;
 }
 
-export interface Categorie {
-  id: string;
-  nom: string;
-  description: string;
-  photo: Photo;
-}
-
 export interface Caracteristique {
   libelle: string;
   valeur: string;
@@ -65,13 +58,6 @@ export interface Marque {
   logo: Photo | null;
   /** Marque de présentation : à remplacer par une marque réellement distribuée. */
   estExemple: boolean;
-}
-
-export interface Service {
-  titre: string;
-  description: string;
-  /** Service à confirmer par le magasin avant la mise en ligne. */
-  estAConfirmer: boolean;
 }
 
 export interface PhotoGalerie extends Photo {

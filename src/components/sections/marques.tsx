@@ -39,7 +39,7 @@ export function Marques({ marques, numero, total }: MarquesProps) {
   const sontDesExemples = marques.some((marque) => marque.estExemple);
 
   return (
-    <section id="marques" data-trou aria-labelledby="marques-titre" className="border-t border-encre/10 py-24 md:py-32">
+    <section id="marques" data-trou aria-labelledby="marques-titre" className="border-t border-encre/10 py-16 md:py-28">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6 px-5 md:px-10">
         <EnTeteSection id="marques" numero={numero} total={total} titre={textes.titre} intro={textes.intro} />
         <div className="flex items-center gap-4">
@@ -59,7 +59,7 @@ export function Marques({ marques, numero, total }: MarquesProps) {
       <div
         role="region"
         aria-label={textes.bandeau}
-        className={cn("bandeau mt-14 overflow-hidden border-y border-encre/15 py-8 md:py-10", enPause && "bandeau-pause")}
+        className={cn("bandeau mt-10 overflow-hidden border-y border-encre/15 py-6 md:py-8", enPause && "bandeau-pause")}
       >
         <div className="bandeau-piste flex w-max">
           <ListeMarques marques={marques} />

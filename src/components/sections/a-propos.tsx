@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Etiquette } from "@/components/ui/etiquette";
 import { NumeroTrou } from "@/components/ui/numero-trou";
 import { TEXTES } from "@/contenu/fr";
 
@@ -8,9 +7,9 @@ import { TEXTES } from "@/contenu/fr";
  * sur mobile, il suit le hero avec sa propre photo.
  */
 export function APropos({ numero, total }: { numero: number; total: number }) {
-  const { aPropos, commun } = TEXTES;
+  const { aPropos } = TEXTES;
   return (
-    <section aria-labelledby="a-propos-titre" className="px-5 py-20 md:px-10 cinema:p-0">
+    <section aria-labelledby="a-propos-titre" className="px-5 pt-14 pb-4 md:px-10 cinema:p-0">
       <NumeroTrou numero={numero} total={total} libelle={aPropos.titre} />
       <h2 id="a-propos-titre" className="titre-section mt-6">
         {aPropos.titre}
@@ -32,7 +31,7 @@ export function APropos({ numero, total }: { numero: number; total: number }) {
       <div className="mt-8 flex max-w-prose flex-col gap-4 text-ardoise">
         <p>{aPropos.paragraphes[0]}</p>
         <p>
-          {aPropos.paragraphes[1]} <Etiquette texte={commun.aCompleter} className="ml-1 align-middle" />
+          {aPropos.paragraphes[1]}
         </p>
       </div>
     </section>

@@ -1,16 +1,6 @@
-import type { Categorie, Marque, Produit } from "@/types";
+import type { Marque, Produit } from "@/types";
 
 /* Photos : Unsplash (licence Unsplash), voir docs/licences.md. */
-
-const CATEGORIES: Categorie[] = [
-  { id: "clubs", nom: "Clubs", description: "Drivers, bois, hybrides, fers, wedges et putters.", photo: { src: "/images/categories/clubs.jpg", alt: "Deux wedges posés sur le gazon", largeur: 1600, hauteur: 2400 } },
-  { id: "balles", nom: "Balles", description: "Balles de jeu et d'entraînement, à l'unité ou par boîte.", photo: { src: "/images/categories/balles.jpg", alt: "Un tas de balles de golf blanches", largeur: 1600, hauteur: 1604 } },
-  { id: "sacs", nom: "Sacs", description: "Sacs trépied, sacs chariot et housses de voyage.", photo: { src: "/images/categories/sacs.jpg", alt: "Un sac de golf sur un chariot au bord du parcours", largeur: 1600, hauteur: 2400 } },
-  { id: "chaussures", nom: "Chaussures", description: "Avec ou sans crampons, pour le parcours et l'entraînement.", photo: { src: "/images/categories/chaussures.jpg", alt: "Chaussures de golf blanches sur le green", largeur: 1600, hauteur: 1067 } },
-  { id: "vetements", nom: "Vêtements", description: "Polos, pantalons, couches chaudes et vêtements de pluie.", photo: { src: "/images/categories/vetements.jpg", alt: "Gant de golf glissé dans la poche d'un pantalon", largeur: 1600, hauteur: 1220 } },
-  { id: "accessoires", nom: "Accessoires", description: "Gants, casquettes, tees, marqueurs et housses de clubs.", photo: { src: "/images/categories/accessoires.jpg", alt: "Casquette, gant et tees posés sur l'herbe", largeur: 1600, hauteur: 1067 } },
-  { id: "entrainement", nom: "Entraînement", description: "Tapis de putting, filets et aides au swing.", photo: { src: "/images/categories/entrainement.jpg", alt: "Quatre balles de golf au fond d'un trou", largeur: 1600, hauteur: 1200 } },
-];
 
 /** Produits d'exemple, à remplacer par la vraie sélection du magasin (estExemple: false). */
 const PRODUITS: Produit[] = [
@@ -33,16 +23,7 @@ const MARQUES: Marque[] = ["Titleist", "Callaway", "TaylorMade", "Ping", "Cobra"
   estExemple: true,
 }));
 
-export function obtenirCategories(): Categorie[] {
-  return CATEGORIES;
-}
-
 export function obtenirProduits(): Produit[] {
-  return PRODUITS;
-}
-
-/** Produits mis en avant dans l'arc de l'accueil (pour l'instant, toute la liste). */
-export function obtenirProduitsSelection(): Produit[] {
   return PRODUITS;
 }
 

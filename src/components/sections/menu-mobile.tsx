@@ -49,7 +49,7 @@ export function MenuMobile() {
             </ol>
           </nav>
           <Link
-            href="/#contact"
+            href="/produits"
             onClick={() => setEstOuvert(false)}
             className="relative mt-10 inline-flex min-h-12 items-center justify-center rounded-md bg-mousse px-5 font-medium text-pin"
           >
