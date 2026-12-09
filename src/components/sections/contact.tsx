@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { MessageCircle, Navigation, Phone } from "lucide-react";
+import { CarteMagasin } from "@/components/ui/carte-magasin";
 import { CourbesNiveau } from "@/components/ui/courbes-niveau";
 import { EnTeteSection } from "@/components/ui/en-tete-section";
 import { Etiquette } from "@/components/ui/etiquette";
@@ -24,7 +25,7 @@ function ACompleter() {
   return <Etiquette texte={TEXTES.commun.aCompleter} className={ETIQUETTE_SOMBRE} />;
 }
 
-/** Trou final : coordonnées, horaires et plan stylisé (pas de carte Google, donc pas de cookies tiers). */
+/** Trou final : coordonnées, carte du magasin et horaires. */
 export function Contact({ magasin, numero, total }: { magasin: Magasin; numero: number; total: number }) {
   const { contact } = TEXTES;
   const lienWhatsApp = creerLienWhatsApp(magasin.whatsapp, contact.messageWhatsApp);
@@ -84,30 +85,20 @@ export function Contact({ magasin, numero, total }: { magasin: Magasin; numero: 
         </div>
 
         <div className="flex flex-col gap-10 lg:col-span-5 lg:col-start-8 lg:mt-24">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-lg border border-craie/20 bg-pin-clair">
-            {magasin.lienCarte ? (
-              <iframe
-                src={magasin.lienCarte}
-                title={contact.planAlt}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 size-full border-0"
-              />
-            ) : (
-              <>
-                <CourbesNiveau className="absolute inset-0 size-full text-mousse/35" graine={7} />
-                <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
-                  <MapPin aria-hidden="true" className="size-10 fill-drapeau text-craie" />
-                </div>
-                <figcaption className="sr-only">{contact.planAlt}</figcaption>
-              </>
-            )}
-          </figure>
-          {/* Sous la carte, pour ne pas masquer ses commandes de zoom. */}
-          {magasin.lienItineraire && (
-            <LienBouton href={magasin.lienItineraire} variante="contour-sombre" className="-mt-6 self-start" icone={<Navigation aria-hidden="true" className="size-4" />}>
-              {contact.itineraire}
-            </LienBouton>
+          {magasin.coordonnees ? (
+            <CarteMagasin
+              latitude={magasin.coordonnees.latitude}
+              longitude={magasin.coordonnees.longitude}
+              nom={magasin.nom}
+              adresse={adresse}
+              lienItineraire={magasin.lienItineraire}
+            />
+          ) : (
+            magasin.lienItineraire && (
+              <LienBouton href={magasin.lienItineraire} variante="contour-sombre" className="self-start" icone={<Navigation aria-hidden="true" className="size-4" />}>
+                {contact.itineraire}
+              </LienBouton>
+            )
           )}
           <div>
             <h3 className="libelle mb-3 text-sable">{contact.horaires}</h3>

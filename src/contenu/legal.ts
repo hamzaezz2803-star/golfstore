@@ -40,7 +40,7 @@ export const PAGES_LEGALES = {
     titre: "Politique de cookies",
     description: "Cookies utilisés par le site.",
     sections: [
-      { titre: "Cookies utilisés", texte: "Le site n'utilise aucun cookie de mesure d'audience ni de publicité. La page d'accueil intègre une carte Google Maps : en l'affichant, Google peut déposer ses propres cookies, selon sa politique de confidentialité. " + A_REDIGER + "" },
+      { titre: "Cookies utilisés", texte: "Le site n'utilise aucun cookie de mesure d'audience ni de publicité. La carte de la page d'accueil (MapLibre, fonds de carte CARTO et données OpenStreetMap) ne dépose aucun cookie : seules les images du plan sont chargées depuis les serveurs de CARTO. Aucun bandeau de consentement n'est donc nécessaire." },
       { titre: "Évolutions", texte: "Si un outil de mesure d'audience est ajouté, un bandeau avec « Accepter » et « Refuser » de même importance sera mis en place." },
     ],
   },

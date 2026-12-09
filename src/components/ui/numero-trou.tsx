@@ -14,7 +14,7 @@ export function NumeroTrou({ numero, total, libelle, surSombre = false, classNam
   const formater = (n: number) => String(n).padStart(2, "0");
   return (
     <p className={cn("libelle flex items-center gap-3", surSombre ? "text-sable" : "text-ardoise", className)}>
-      <span className={cn("chiffres text-[15px]", surSombre ? "text-mousse" : "text-drapeau")}>
+      <span className={cn("chiffres text-[15px]", surSombre ? "text-sable" : "text-drapeau")}>
         {TEXTES.commun.trou} {formater(numero)}
         <span className="opacity-60"> / {formater(total)}</span>
       </span>

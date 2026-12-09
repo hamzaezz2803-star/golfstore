@@ -42,3 +42,13 @@ test("la vitrine mène à la boutique, filtrable par catégorie", async ({ page 
   await expect(page.getByRole("article")).toHaveCount(2);
   await expect(page.getByText("2 produits")).toBeVisible();
 });
+
+test("le guide compose un sac selon le profil choisi", async ({ page }) => {
+  await page.goto("/");
+  const guide = page.locator("#guide");
+  await guide.scrollIntoViewIfNeeded();
+  await expect(guide.getByText("11", { exact: true })).toBeVisible();
+  await guide.getByText("Je joue en compétition").click();
+  await expect(guide.getByText("14", { exact: true })).toBeVisible();
+  await expect(guide.getByText("Wedges 52°, 56° et 60°")).toBeVisible();
+});

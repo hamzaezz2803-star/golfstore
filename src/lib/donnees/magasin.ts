@@ -16,7 +16,8 @@ const MAGASIN: Magasin = {
   email: null,
   codeLocalisation: "F9GW+PC Bouskoura",
   lienItineraire: "https://www.google.com/maps/search/?api=1&query=Pro%20Golf%20Bouskoura%2C%20Centre%20Commercial%20les%20Cypr%C3%A8s",
-  lienCarte: "https://www.google.com/maps?q=Pro%20Golf%20Bouskoura%2C%20Centre%20Commercial%20les%20Cypr%C3%A8s%2C%20Bouskoura&hl=fr&z=16&output=embed",
+  // F9GW+PC Bouskoura, décodé : centre de la case du Plus Code.
+  coordonnees: { latitude: 33.47681, longitude: -7.60394 },
   horaires: JOURS_OUVERTS.map((jour) => ({ jour, ouverture: "10:00", fermeture: "20:00" })),
   raisonSociale: null,
   ice: null,

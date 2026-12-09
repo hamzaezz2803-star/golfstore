@@ -15,8 +15,9 @@ export const TEXTES = {
   navigation: {
     liens: [
       { libelle: "Le magasin", href: "/#a-propos" },
+      { libelle: "Conseil", href: "/#experience" },
+      { libelle: "Votre sac", href: "/#guide" },
       { libelle: "Avis", href: "/#avis" },
-      { libelle: "Photos", href: "/#galerie" },
       { libelle: "Contact", href: "/#contact" },
     ],
     boutonPrincipal: "Boutique",
@@ -79,16 +80,47 @@ export const TEXTES = {
     precedent: "Avis précédents",
     suivant: "Avis suivants",
   },
+  experience: {
+    titre: "Du conseil au premier départ",
+    intro: "Ce qui se passe quand vous poussez la porte du magasin.",
+    etapes: [
+      {
+        titre: "On écoute votre jeu",
+        texte: "Votre niveau, votre handicap, vos habitudes et votre budget. Le bon équipement part de là, pas d'une étiquette.",
+        detail: "Conseil selon le handicap",
+      },
+      {
+        titre: "On trouve le bon matériel",
+        texte: "En rayon ou commandé pour vous, y compris pour les gauchers. Vous repartez avec ce qui vous convient vraiment.",
+        detail: "Commande sur demande",
+      },
+      {
+        titre: "Vous jouez, on reste là",
+        texte: "Retrait en magasin ou livraison, puis un suivi après l'achat quand votre jeu évolue.",
+        detail: "Retrait, livraison et suivi",
+      },
+    ],
+    etape: "Étape",
+  },
+  guide: {
+    titre: "Composez votre sac",
+    intro: "Choisissez votre profil : voici un point de départ, à affiner avec nous en magasin.",
+    profil: "Votre profil",
+    clubs: "clubs",
+    surMax: "sur 14 autorisés",
+    placesLibres: "places libres",
+    composition: "Composition conseillée",
+    balle: "Balle",
+    conseil: "Le conseil",
+    cta: "En parler au magasin",
+    reglement: "Le règlement autorise 14 clubs au maximum dans le sac.",
+  },
   marques: {
     titre: "Nos marques",
     intro: "Les marques que vous trouvez en magasin.",
     bandeau: "Marques partenaires",
     pause: "Mettre le défilement en pause",
     lecture: "Relancer le défilement",
-  },
-  galerie: {
-    titre: "Le magasin en images",
-    intro: "Le matériel, le conseil et le jeu.",
   },
   contact: {
     titre: "Venir au magasin",
@@ -105,7 +137,15 @@ export const TEXTES = {
     messageWhatsApp: "Bonjour, j'ai une question pour le magasin.",
     itineraire: "Itinéraire",
     aujourdHui: "Aujourd'hui",
-    planAlt: "Carte Google Maps : emplacement de Pro Golf Bouskoura au Centre Commercial les Cyprès",
+    carte: {
+      description: "Carte : Pro Golf Bouskoura, au Centre Commercial les Cyprès à Bouskoura",
+      aideCtrl: "Ctrl + molette pour zoomer sur la carte",
+      aideCmd: "⌘ + molette pour zoomer sur la carte",
+      aideDoigts: "Deux doigts pour déplacer la carte",
+      zoomPlus: "Zoomer",
+      zoomMoins: "Dézoomer",
+      sources: "Afficher les sources de la carte",
+    },
   },
   statut: {
     ouvert: "Ouvert",
